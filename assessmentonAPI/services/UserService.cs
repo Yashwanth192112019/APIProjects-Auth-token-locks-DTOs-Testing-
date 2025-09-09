@@ -18,12 +18,12 @@ namespace assessmentonAPI.services
             return await rep.getallusers();
         }
 
-        public async Task<ActionResult<User>> getuserbyId(int id)
+        public async Task<ActionResult<User>> getuserbyId(string id)
         {
             return await rep.getuserbyid(id);
         }
 
-        public async Task<ActionResult<User>> updateuser(int id, User user)
+        public async Task<ActionResult<User>> updateuser(string id, User user)
         {
             return await rep.updateuser(id, user);
         }
@@ -33,7 +33,7 @@ namespace assessmentonAPI.services
             return await rep.adduser(user);
         }
 
-        public async Task<ActionResult<User>> deleteuser(int id)
+        public async Task<ActionResult<User>> deleteuser(string id)
         {
             return await rep.deleteuser(id);
         }

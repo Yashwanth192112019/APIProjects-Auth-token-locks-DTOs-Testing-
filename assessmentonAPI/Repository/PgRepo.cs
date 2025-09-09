@@ -27,7 +27,7 @@ namespace assessmentonAPI.Repository
         public async Task<ActionResult<PG>> addPg(PG pG)
         {
             await _context.pgs.AddAsync(pG);
-            _context.SaveChanges();
+            _context.SaveChangesAsync();
             return pG;
         }
 
@@ -39,6 +39,7 @@ namespace assessmentonAPI.Repository
             res.AvailableFrom = pG.AvailableFrom;
             res.Address = pG.Address;
             res.Rent = pG.Rent;
+            await _context.SaveChangesAsync();
             return res;
         }
 
@@ -46,6 +47,7 @@ namespace assessmentonAPI.Repository
         {
             var res = await _context.pgs.FirstOrDefaultAsync(e => e.PGId == id);
             _context.Remove(res);
+            await _context.SaveChangesAsync();
             return res;
         }
 

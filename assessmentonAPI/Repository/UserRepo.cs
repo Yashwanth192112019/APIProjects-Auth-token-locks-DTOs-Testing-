@@ -20,7 +20,7 @@ namespace assessmentonAPI.Repository
             return await _context.Users.ToListAsync();
         }
 
-        public async Task<ActionResult<User>> getuserbyid(int id)
+        public async Task<ActionResult<User>> getuserbyid(string id)
         {
             return await _context.Users.FindAsync(id);
         }
@@ -50,7 +50,7 @@ namespace assessmentonAPI.Repository
             return user;
         }
 
-        public async Task<ActionResult<User>> updateuser(int id, User user)
+        public async Task<ActionResult<User>> updateuser(string id, User user)
         {
             var res = await _context.Users.FindAsync(id);
             res.UserId = user.UserId;
@@ -58,13 +58,15 @@ namespace assessmentonAPI.Repository
             res.Email = user.Email;
             res.Role = user.Role;
             res.PasswordHash = user.PasswordHash;
+            await _context.SaveChangesAsync();
             return res;
         }
 
-        public async Task<ActionResult<User>> deleteuser(int id)
+        public async Task<ActionResult<User>> deleteuser(string id)
         {
             var res = await _context.Users.FindAsync(id);
             _context.Remove(res);
+            await _context.SaveChangesAsync();
             return res;
         }
 

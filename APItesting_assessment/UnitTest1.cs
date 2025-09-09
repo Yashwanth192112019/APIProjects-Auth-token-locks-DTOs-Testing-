@@ -47,10 +47,10 @@ namespace APItesting_assessment
         {
             // Arrange
             var user = new User { UserId = "U001", UserName = "John", Email = "john@test.com" };
-            mockRepo.Setup(r => r.getuserbyid(1)).ReturnsAsync(new ActionResult<User>(user));
+            mockRepo.Setup(r => r.getuserbyid("U001")).ReturnsAsync(new ActionResult<User>(user));
 
             // Act
-            var result = await service.getuserbyId(1);
+            var result = await service.getuserbyId("U001");
 
             // Assert
             Assert.IsNotNull(result.Value);
@@ -77,10 +77,10 @@ namespace APItesting_assessment
         {
             // Arrange
             var user = new User { UserId = "U001", UserName = "UpdatedUser", Email = "updated@test.com" };
-            mockRepo.Setup(r => r.updateuser(1, user)).ReturnsAsync(new ActionResult<User>(user));
+            mockRepo.Setup(r => r.updateuser("U001", user)).ReturnsAsync(new ActionResult<User>(user));
 
             // Act
-            var result = await service.updateuser(1, user);
+            var result = await service.updateuser("U001", user);
 
             // Assert
             Assert.IsNotNull(result.Value);
@@ -92,10 +92,10 @@ namespace APItesting_assessment
         {
             // Arrange
             var user = new User { UserId = "U001", UserName = "DeleteUser" };
-            mockRepo.Setup(r => r.deleteuser(1)).ReturnsAsync(new ActionResult<User>(user));
+            mockRepo.Setup(r => r.deleteuser("U001")).ReturnsAsync(new ActionResult<User>(user));
 
             // Act
-            var result = await service.deleteuser(1);
+            var result = await service.deleteuser("U001");
 
             // Assert
             Assert.IsNotNull(result.Value);

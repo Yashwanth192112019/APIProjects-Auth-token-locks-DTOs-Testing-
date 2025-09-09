@@ -8,13 +8,13 @@ namespace assessmentonAPI.Interfaces
     {
         Task<IEnumerable<User>> getallusers();
 
-        Task<ActionResult<User>> getuserbyid(int id);
+        Task<ActionResult<User>> getuserbyid(string id);
 
         Task<ActionResult<User>> adduser(User user);
 
-        Task<ActionResult<User>> updateuser(int id, User user);
+        Task<ActionResult<User>> updateuser(string id, User user);
 
-        Task<ActionResult<User>> deleteuser(int id);
+        Task<ActionResult<User>> deleteuser(string id);
 
         Task<IEnumerable<User>> search(string? userid, string? username, string? email, string? role);
     }

@@ -27,7 +27,7 @@ namespace assessmentonAPI.Repository
         public async Task<ActionResult<Area>> addarea(Area area)
         {
             await _context.areas.AddAsync(area);
-            _context.SaveChanges();
+            _context.SaveChangesAsync();
             return area;
         }
 
@@ -39,6 +39,7 @@ namespace assessmentonAPI.Repository
             res.City = area.City;
             res.State = area.State;
             res.Pincode = area.Pincode;
+            await _context.SaveChangesAsync();
             return res;
         }
 
@@ -46,6 +47,7 @@ namespace assessmentonAPI.Repository
         {
             var res = await _context.areas.FirstOrDefaultAsync(e => e.AreaId == id);
             _context.Remove(res);
+            await _context.SaveChangesAsync();
             return res;
         }
 

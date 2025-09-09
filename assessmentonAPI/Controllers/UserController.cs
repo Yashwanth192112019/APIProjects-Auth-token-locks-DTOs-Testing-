@@ -25,7 +25,7 @@ namespace assessmentonAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<User>> GetUserById(int id)
+        public async Task<ActionResult<User>> GetUserById(string id)
         {
             return await res.getuserbyId(id);
         }
@@ -44,13 +44,13 @@ namespace assessmentonAPI.Controllers
         }
 
         [HttpPut]
-        public async Task<ActionResult<User>> UpdateUser(int id, User user)
+        public async Task<ActionResult<User>> UpdateUser(string id, User user)
         {
             return await res.updateuser(id, user);
         }
 
         [HttpDelete]
-        public async Task<ActionResult<User>> DeleteUser(int id)
+        public async Task<ActionResult<User>> DeleteUser(string id)
         {
             return await res.deleteuser(id);
         }

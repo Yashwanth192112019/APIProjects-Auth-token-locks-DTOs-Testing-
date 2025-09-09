@@ -27,7 +27,7 @@ namespace assessmentonAPI.Repository
         public async Task<ActionResult<Facility>> addfacility(Facility facility)
         {
             await _context.Facilities.AddAsync(facility);
-            _context.SaveChanges();
+            _context.SaveChangesAsync();
             return facility;
         }
 
@@ -39,6 +39,7 @@ namespace assessmentonAPI.Repository
             res.Description = facility.Description;
             res.IsAvailable = facility.IsAvailable;
             res.ExtraCost= facility.ExtraCost;
+            await _context.SaveChangesAsync();
             return res;
         }
 
@@ -46,6 +47,7 @@ namespace assessmentonAPI.Repository
         {
             var res = await _context.Facilities.FirstOrDefaultAsync(e => e.FacilityId == id);
             _context.Remove(res);
+            await _context.SaveChangesAsync();
             return res;
         }
 
